@@ -24,7 +24,7 @@ FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e
 
 #update zlib for trivy scan
 RUN apt-get update \
-    && apt-get install -y --only-upgrade zlib1g \
+    && apt-get install -y --only-upgrade zlib1g libzstd1\
     && rm -rf /var/lib/apt/lists/*
 
 #create non root user
@@ -48,4 +48,8 @@ COPY --chown=appuser:appgroup app/ ./app/
 #run image
 USER appuser
 EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+
 CMD ["python3", "app/app.py"]
