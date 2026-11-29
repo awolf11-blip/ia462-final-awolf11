@@ -108,9 +108,9 @@ jobs:
 
       - name: Generate signing key
         run: |
-          COSIGN_PASSWORD="$(openssl rand -base64 32)"
+          openssl rand -hex 32 > cosign.password
+          export COSIGN_PASSWORD="$(cat cosign.password)"
           echo "::add-mask::$COSIGN_PASSWORD"
-          echo "COSIGN_PASSWORD=$COSIGN_PASSWORD" >> "$GITHUB_ENV"
           cosign generate-key-pair
 
       - name: Create signing config
@@ -118,8 +118,11 @@ jobs:
 
       - name: Sign image archive
         run: |
+          export COSIGN_PASSWORD="$(cat cosign.password)"
+          echo "::add-mask::$COSIGN_PASSWORD"
           cosign sign-blob --yes --key cosign.key --signing-config signing-config.json --bundle image.tar.sigstore.json image.tar
           rm -f cosign.key
+          rm -f cosign.password
 
       - name: Upload signature bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -147,9 +150,3 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: image.tar
-
-      - name: Upload files
-        uses: actions/upload-artifact@v4
-        with:
-          name: intoto-files
-          path: '**/*.intoto.jsonl'
