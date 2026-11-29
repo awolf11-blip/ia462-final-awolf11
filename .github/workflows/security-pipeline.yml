@@ -104,9 +104,7 @@ jobs:
           name: docker-image
 
       - name: Install Cosign
-        run: |
-          go install github.com/sigstore/cosign/v3/cmd/cosign@252f10a80ba871152a12e5ee324ad1e02c85d079 # v3.1.6
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Generate signing key
         run: |
@@ -115,9 +113,12 @@ jobs:
           echo "COSIGN_PASSWORD=$COSIGN_PASSWORD" >> "$GITHUB_ENV"
           cosign generate-key-pair
 
+      - name: Create signing config
+        run: cosign signing-config create --no-default-fulcio --no-default-oidc --no-default-rekor --no-default-tsa --out signing-config.json
+
       - name: Sign image archive
         run: |
-          cosign sign-blob --yes --key cosign.key --tlog-upload=false --bundle image.tar.sigstore.json image.tar
+          cosign sign-blob --yes --key cosign.key --signing-config signing-config.json --bundle image.tar.sigstore.json image.tar
           rm -f cosign.key
 
       - name: Upload signature bundle
