@@ -1,0 +1,4 @@
+.venv/
+docker-bench-security/
+cosign.key
+*.tar

@@ -1,0 +1,203 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261127173457
+Username: WIN-1FVGDH92F6Q\Administrator
+RunAs User: WIN-1FVGDH92F6Q\Administrator
+Configuration Name: 
+Machine: WIN-1FVGDH92F6Q (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5316
+PSVersion: 5.1.20348.5756
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.5756
+BuildVersion: 10.0.20348.5756
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\windows-transcript.txt
+PS C:\Users\Administrator\Downloads\final-win> Get-MpComputerStatus | Select-Object AMServiceEnabled, AntivirusEnabled, RealTimeProtectionEnabled, IsTamperProtected, AMEngineVersion, AntivirusSignatureLastUpdated
+
+
+AMServiceEnabled              : True
+AntivirusEnabled              : True
+RealTimeProtectionEnabled     : True
+IsTamperProtected             : True
+AMEngineVersion               : 1.1.26100.4
+AntivirusSignatureLastUpdated : 11/27/2026 9:09:59 AM
+
+
+
+PS C:\Users\Administrator\Downloads\final-win> Get-MpPreference | Select-Object DisableRealtimeMonitoring, DisableIOAVProtection, DisableScriptScanning
+
+DisableRealtimeMonitoring DisableIOAVProtection DisableScriptScanning
+------------------------- --------------------- ---------------------
+                    False                 False                 False
+
+
+PS C:\Users\Administrator\Downloads\final-win> Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol
+
+EnableSMB1Protocol
+------------------
+             False
+
+
+PS C:\Users\Administrator\Downloads\final-win> auditpol /get /category:*
+System audit policy
+Category/Subcategory                      Setting
+System
+  Security System Extension               No Auditing
+  System Integrity                        Success and Failure
+  IPsec Driver                            No Auditing
+  Other System Events                     Success and Failure
+  Security State Change                   Success
+Logon/Logoff
+  Logon                                   Success and Failure
+  Logoff                                  Success
+  Account Lockout                         Success
+  IPsec Main Mode                         No Auditing
+  IPsec Quick Mode                        No Auditing
+  IPsec Extended Mode                     No Auditing
+  Special Logon                           Success
+  Other Logon/Logoff Events               No Auditing
+  Network Policy Server                   Success and Failure
+  User / Device Claims                    No Auditing
+  Group Membership                        No Auditing
+  Access Rights                           No Auditing
+Object Access
+  File System                             No Auditing
+  Registry                                No Auditing
+  Kernel Object                           No Auditing
+  SAM                                     No Auditing
+  Certification Services                  No Auditing
+  Application Generated                   No Auditing
+  Handle Manipulation                     No Auditing
+  File Share                              No Auditing
+  Filtering Platform Packet Drop          No Auditing
+  Filtering Platform Connection           No Auditing
+  Other Object Access Events              No Auditing
+  Detailed File Share                     No Auditing
+  Removable Storage                       No Auditing
+  Central Policy Staging                  No Auditing
+Privilege Use
+  Non Sensitive Privilege Use             No Auditing
+  Other Privilege Use Events              No Auditing
+  Sensitive Privilege Use                 No Auditing
+Detailed Tracking
+  Process Creation                        Success and Failure
+  Process Termination                     No Auditing
+  DPAPI Activity                          No Auditing
+  RPC Events                              No Auditing
+  Plug and Play Events                    No Auditing
+  Token Right Adjusted Events             No Auditing
+Policy Change
+  Audit Policy Change                     Success
+  Authentication Policy Change            Success
+  Authorization Policy Change             No Auditing
+  MPSSVC Rule-Level Policy Change         No Auditing
+  Filtering Platform Policy Change        No Auditing
+  Other Policy Change Events              No Auditing
+Account Management
+  Computer Account Management             Success
+  Security Group Management               Success
+  Distribution Group Management           No Auditing
+  Application Group Management            No Auditing
+  Other Account Management Events         No Auditing
+  User Account Management                 Success
+DS Access
+  Directory Service Access                Success
+  Directory Service Changes               No Auditing
+  Directory Service Replication           No Auditing
+  Detailed Directory Service Replication  No Auditing
+Account Logon
+  Kerberos Service Ticket Operations      Success
+  Other Account Logon Events              No Auditing
+  Kerberos Authentication Service         Success
+  Credential Validation                   Success
+PS C:\Users\Administrator\Downloads\final-win> Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction, LogAllowed, LogBlocked
+
+
+Name                  : Domain
+Enabled               : True
+DefaultInboundAction  : NotConfigured
+DefaultOutboundAction : NotConfigured
+LogAllowed            : False
+LogBlocked            : False
+
+Name                  : Private
+Enabled               : True
+DefaultInboundAction  : NotConfigured
+DefaultOutboundAction : NotConfigured
+LogAllowed            : False
+LogBlocked            : False
+
+Name                  : Public
+Enabled               : True
+DefaultInboundAction  : NotConfigured
+DefaultOutboundAction : NotConfigured
+LogAllowed            : False
+LogBlocked            : False
+
+
+
+PS C:\Users\Administrator\Downloads\final-win> $dest = Get-Location
+PS C:\Users\Administrator\Downloads\final-win> Invoke-WebRequest -Uri "https://download.sysinternals.com/files/Sysmon.zip"           -OutFile "$dest\Sysmon.zip"
+PS C:\Users\Administrator\Downloads\final-win> Invoke-WebRequest -Uri "https://raw.githubusercontent.com/SwiftOnSecurity/sysmon-config/master/sysmonconfig-export.xml" -OutFile "$dest\sysmonconfig.xml"
+PS C:\Users\Administrator\Downloads\final-win> Expand-Archive "$dest\Sysmon.zip" -DestinationPath $dest -Force
+PS C:\Users\Administrator\Downloads\final-win> .\Sysmon64.exe -accepteula -i sysmonconfig.xml
+
+
+System Monitor v15.22 - System activity monitor
+By Mark Russinovich and Thomas Garnier
+Copyright (C) 2014-2026 Microsoft Corporation
+Using libxml2. libxml2 is Copyright (C) 1998-2012 Daniel Veillard. All Rights Reserved.
+Sysinternals - www.sysinternals.com
+
+Loading configuration file with schema version 4.50
+Sysmon schema version: 4.91
+Configuration file validated.
+The service Sysmon64 is already registered. Uninstall Sysmon before reinstalling.
+PS C:\Users\Administrator\Downloads\final-win> Get-Service Sysmon64
+
+Status   Name               DisplayName
+------   ----               -----------
+Running  Sysmon64           Sysmon64
+
+
+PS C:\Users\Administrator\Downloads\final-win> auditpol /set /subcategory:"Process Creation" /success:enable /failure:enable
+The command was successfully executed.
+PS C:\Users\Administrator\Downloads\final-win> reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit" `
+        /v ProcessCreationIncludeCmdLine_Enabled /t REG_DWORD /d 1 /f
+The operation completed successfully.
+PS C:\Users\Administrator\Downloads\final-win> $sbl = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging"
+PS C:\Users\Administrator\Downloads\final-win> if (-not (Test-Path $sbl)) { New-Item -Path $sbl -Force | Out-Null }
+PS C:\Users\Administrator\Downloads\final-win> Set-ItemProperty -Path $sbl -Name EnableScriptBlockLogging -Value 1
+PS C:\Users\Administrator\Downloads\final-win> Start-Process -FilePath "powershell.exe" -Verb runAs -ArgumentList "-Command", "runas /user:BadUser1 cmd" -ErrorAction SilentlyContinue
+PS C:\Users\Administrator\Downloads\final-win> $cmd = 'Write-Host "Final - simulated encoded PowerShell activity"'
+PS C:\Users\Administrator\Downloads\final-win> $b64 = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmd))
+PS C:\Users\Administrator\Downloads\final-win> powershell.exe -EncodedCommand $b64
+Final - simulated encoded PowerShell activity
+PS C:\Users\Administrator\Downloads\final-win> net user finalsuspect P@ssw0rd! /add
+The command completed successfully.
+PS C:\Users\Administrator\Downloads\final-win> net user finalsuspect /delete
+The command completed successfully.
+PS C:\Users\Administrator\Downloads\final-win> Get-WinEvent -LogName Security -MaxEvents 200 |
+  Select-Object TimeCreated, Id, ProviderName, MachineName, LevelDisplayName, Message |
+  ConvertTo-Json -Depth 4 |
+  Set-Content -Path ".\security-events.json" -Encoding UTF8
+PS C:\Users\Administrator\Downloads\final-win> Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 100 |
+  Select-Object TimeCreated, Id, ProviderName, MachineName, LevelDisplayName, Message |
+  ConvertTo-Json -Depth 4 |
+  Set-Content -Path ".\sysmon-events.json" -Encoding UTF8
+PS C:\Users\Administrator\Downloads\final-win> Add-MpPreference -ExclusionPath D:\exmaplePythonApp
+PS C:\Users\Administrator\Downloads\final-win> Add-MpPreference -ExclusionPath D:\exmaplePythonApp2
+PS C:\Users\Administrator\Downloads\final-win> Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
+D:\exmaplePythonApp
+D:\exmaplePythonApp2
+PS C:\Users\Administrator\Downloads\final-win> Get-MpPreference | Select ExclusionPath,ExclusionExtension,ExclusionProcess,ExclusionIpAddress | Format-List | Out-File .\defender-exclusions.txt
+PS C:\Users\Administrator\Downloads\final-win> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261127181735
+**********************

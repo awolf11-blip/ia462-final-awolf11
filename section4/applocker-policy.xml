@@ -1,0 +1,14 @@
+<AppLockerPolicy Version="1">
+  <RuleCollection Type="Exe" EnforcementMode="AuditOnly">
+    <FilePathRule
+      Id="{A15E92F1-8E74-4AA1-A179-4CA18E79D117}"
+      Name="Allow MyApp"
+      Description="Allow the approved application executable for the designated user"
+      UserOrGroupSid="S-1-5-21-1385535634-3540104540-3589356038-500"
+      Action="Allow">
+      <Conditions>
+        <FilePathCondition Path="D:\MyApp\MyApp.exe" />
+      </Conditions>
+    </FilePathRule>
+  </RuleCollection>
+</AppLockerPolicy>

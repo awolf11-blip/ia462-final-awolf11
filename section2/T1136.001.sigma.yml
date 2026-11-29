@@ -1,0 +1,21 @@
+title: Windows Account Created
+id: 2dbb409a-943f-4384-bbb1-c22b49e41a79
+status: experimental
+description: Detects a Windows account-creation event
+author: awolf11
+date: 2026-11-27
+reference:
+    - https://attack.mitre.org/techniques/T1136/001/
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+    - Legitimate account administration
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1136.001

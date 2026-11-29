@@ -1,0 +1,467 @@
+       path = /bin/ssh-agent
+   username = root
+  groupname = _ssh
+permissions = G
+
+       path = /bin/sudo
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/expiry
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /bin/pkexec
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/sudoedit
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/fusermount3
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/mount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/chage
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /bin/umount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/gpasswd
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/chsh
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/chfn
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/su
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/passwd
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/locate
+   username = root
+  groupname = plocate
+permissions = G
+
+       path = /bin/newgrp
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/crontab
+   username = root
+  groupname = crontab
+permissions = G
+
+       path = /bin/plocate
+   username = root
+  groupname = plocate
+permissions = G
+
+       path = /bin/fusermount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /bin/sg
+   username = root
+  groupname = root
+permissions = S
+
+       path = /sbin/mount.cifs
+   username = root
+  groupname = root
+permissions = S
+
+       path = /sbin/pppd
+   username = root
+  groupname = dip
+permissions = S
+
+       path = /sbin/mount.smb3
+   username = root
+  groupname = root
+permissions = S
+
+       path = /sbin/unix_chkpwd
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /sbin/umount.ecryptfs_private
+   username = root
+  groupname = root
+permissions = S
+
+       path = /sbin/pam_extrausers_chkpwd
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /sbin/mount.ecryptfs_private
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/ssh-agent
+   username = root
+  groupname = _ssh
+permissions = G
+
+       path = /usr/bin/sudo
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/expiry
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /usr/bin/pkexec
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/sudoedit
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/fusermount3
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/mount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/chage
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /usr/bin/umount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/gpasswd
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/chsh
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/chfn
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/su
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/passwd
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/locate
+   username = root
+  groupname = plocate
+permissions = G
+
+       path = /usr/bin/newgrp
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/crontab
+   username = root
+  groupname = crontab
+permissions = G
+
+       path = /usr/bin/plocate
+   username = root
+  groupname = plocate
+permissions = G
+
+       path = /usr/bin/fusermount
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/bin/sg
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/sbin/mount.cifs
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/sbin/pppd
+   username = root
+  groupname = dip
+permissions = S
+
+       path = /usr/sbin/mount.smb3
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/sbin/unix_chkpwd
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /usr/sbin/umount.ecryptfs_private
+   username = root
+  groupname = root
+permissions = S
+
+       path = /usr/sbin/pam_extrausers_chkpwd
+   username = root
+  groupname = shadow
+permissions = G
+
+       path = /usr/sbin/mount.ecryptfs_private
+   username = root
+  groupname = root
+permissions = S
+ username = aaron
+ key_file = /home/aaron/.ssh/authorized_keys
+algorithm = ssh-ed25519
+  path = /etc/passwd
+sha256 = 2cb8c593754cb13fcf1527d7e2f15a92e6a7c9328aed716dde00fabc2b555d29
+
+  path = /etc/shadow
+sha256 = 80c6db14383501e594fe72e6424f11f45f46a9fdbfdd66a64cbccbe0768d1ba9
+
+  path = /etc/sudoers
+sha256 = 5bac27ce5ff1a78ace8f3ef81bfd60cbd44810ac3f3d280da9d7649fe90c18f8
+ name = nf_conntrack_netlink
+
+ name = xt_nat
+
+ name = veth
+
+ name = tcp_diag
+
+ name = udp_diag
+
+ name = inet_diag
+
+ name = snd_seq_dummy
+
+ name = snd_hrtimer
+
+ name = snd_seq_midi
+
+ name = snd_seq_midi_event
+
+ name = snd_rawmidi
+
+ name = snd_seq
+
+ name = snd_seq_device
+
+ name = snd_timer
+
+ name = snd
+
+ name = soundcore
+
+ name = xt_MASQUERADE
+
+ name = br_netfilter
+
+ name = bridge
+
+ name = stp
+
+ name = llc
+
+ name = xfrm_user
+
+ name = xfrm_algo
+
+ name = xt_set
+
+ name = ip_set
+
+ name = nft_chain_nat
+
+ name = nf_nat
+
+ name = overlay
+
+ name = qrtr
+
+ name = ip6t_REJECT
+
+ name = nf_reject_ipv6
+
+ name = xt_hl
+
+ name = ip6t_rt
+
+ name = ipt_REJECT
+
+ name = nf_reject_ipv4
+
+ name = xt_LOG
+
+ name = nf_log_syslog
+
+ name = nft_limit
+
+ name = xt_limit
+
+ name = xt_addrtype
+
+ name = xt_tcpudp
+
+ name = xt_conntrack
+
+ name = nf_conntrack
+
+ name = nf_defrag_ipv6
+
+ name = nf_defrag_ipv4
+
+ name = nft_compat
+
+ name = binfmt_misc
+
+ name = nf_tables
+
+ name = i2c_piix4
+
+ name = i2c_smbus
+
+ name = vmgenid
+
+ name = nls_iso8859_1
+
+ name = input_leds
+
+ name = joydev
+
+ name = mac_hid
+
+ name = serio_raw
+
+ name = sch_fq_codel
+
+ name = msr
+
+ name = parport_pc
+
+ name = ppdev
+
+ name = lp
+
+ name = parport
+
+ name = efi_pstore
+
+ name = nfnetlink
+
+ name = dmi_sysfs
+
+ name = qemu_fw_cfg
+
+ name = ip_tables
+
+ name = x_tables
+
+ name = autofs4
+
+ name = btrfs
+
+ name = libblake2b
+
+ name = raid10
+
+ name = raid456
+
+ name = async_raid6_recov
+
+ name = async_memcpy
+
+ name = async_pq
+
+ name = async_xor
+
+ name = async_tx
+
+ name = xor
+
+ name = raid6_pq
+
+ name = raid1
+
+ name = raid0
+
+ name = linear
+
+ name = dm_mirror
+
+ name = dm_region_hash
+
+ name = dm_log
+
+ name = hid_generic
+
+ name = psmouse
+
+ name = usbhid
+
+ name = hid
+
+ name = bochs
+
+ name = pata_acpi
+
+ name = floppy
+
+ name = aesni_intel

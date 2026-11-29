@@ -1,0 +1,25 @@
+title: Encoded PowerShell Command
+id: 4b874379-0ac7-4f3b-8d12-54cd975e2a21
+status: experimental
+description: Detects PowerShell launched with an encoded command argument
+author: awolf11
+date: 2026-11-27
+reference:
+    - https://attack.mitre.org/techniques/T1059/001/
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_image:
+        Image|endswith: '\powershell.exe'
+    selection_encoded:
+        CommandLine|contains:
+            - '-EncodedCommand'
+            - ' -enc '
+    condition: selection_image and selection_encoded
+falsepositives:
+    - Administrative scripts using encoded commands
+level: medium
+tags:
+    - attack.execution
+    - attack.ducl

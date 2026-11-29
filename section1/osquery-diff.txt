@@ -1,0 +1,24 @@
+--- section1/osquery-baseline.txt	2026-11-27 16:28:26.693416743 -0500
++++ section1/osquery-after.txt	2026-11-27 16:33:00.994674465 -0500
+@@ -267,15 +267,20 @@
+    username = root
+   groupname = root
+ permissions = S
++
++       path = /usr/local/bin/final-suid-test
++   username = root
++  groupname = root
++permissions = S
+  username = aaron
+  key_file = /home/aaron/.ssh/authorized_keys
+ algorithm = ssh-ed25519
+   path = /etc/passwd
+-sha256 = 2cb8c593754cb13fcf1527d7e2f15a92e6a7c9328aed716dde00fabc2b555d29
++sha256 = 35bb86a32586a24decacba58bf81acd51d216cf87f8eaef2285da26c5ca3dc7e
+ 
+   path = /etc/shadow
+-sha256 = 80c6db14383501e594fe72e6424f11f45f46a9fdbfdd66a64cbccbe0768d1ba9
++sha256 = 04cf2e0f3c5e7283d8794e37b86daf9643a05059d0b6df432ae33fbaca79c683
+ 
+   path = /etc/sudoers
+ sha256 = 5bac27ce5ff1a78ace8f3ef81bfd60cbd44810ac3f3d280da9d7649fe90c18f8

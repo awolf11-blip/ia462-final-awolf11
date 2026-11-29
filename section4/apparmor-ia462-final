@@ -1,0 +1,27 @@
+#include <tunables/global>
+
+profile apparmor-ia462-final flags=(attach_disconnected,mediate_deleted) {
+  # Replace with the exact path returned by readlink -f in the built image.
+  /usr/local/bin/python3.11 ix,
+
+  # Application code and Python runtime/dependencies.
+  /app/app/** r,
+  /opt/venv/lib/python3.11/** mr,
+  /usr/local/lib/python3.11/** mr,
+  /lib/** mr,
+  /usr/lib/** mr,
+
+  # Common runtime files.
+  /etc/ld.so.cache r,
+  /etc/passwd r,
+  /etc/group r,
+  /etc/nsswitch.conf r,
+  /etc/hosts r,
+  /etc/resolv.conf r,
+  /dev/null rw,
+  /dev/zero r,
+  /dev/urandom r,
+
+  # Needed for IPv4 TCP sockets; AppArmor doesn't restrict this to port 5000.
+  network inet tcp,
+}

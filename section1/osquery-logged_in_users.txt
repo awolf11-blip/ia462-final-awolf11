@@ -1,0 +1,8 @@
+[
+  {"host":"7.0.0-42-generic","pid":"0","time":"1794345290","tty":"~","type":"boot_time","user":"reboot"},
+  {"host":"7.0.0-42-generic","pid":"53","time":"1794345295","tty":"~","type":"runlevel","user":"runlevel"},
+  {"host":"","pid":"963","time":"1794345295","tty":"tty1","type":"login","user":"LOGIN"},
+  {"host":"","pid":"1470","time":"1794345323","tty":"tty4","type":"user","user":"aaron"},
+  {"host":"192.168.0.29","pid":"965547","time":"1795811593","tty":"pts/0","type":"user","user":"aaron"},
+  {"host":"192.168.0.29","pid":"968514","time":"1795817465","tty":"pts/1","type":"user","user":"aaron"}
+]

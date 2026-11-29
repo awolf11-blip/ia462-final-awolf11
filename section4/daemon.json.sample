@@ -1,0 +1,19 @@
+{
+  "icc": false,
+  "no-new-privileges": true,
+  "userns-remap": "default",
+  "log-driver": "json-file",
+  "live-restore": true,
+  "default-ulimits":  {
+    "nofile": {
+      "Name": "nofile",
+      "Hard": 512,
+      "Soft": 512
+    },
+    "nproc": {
+      "Name": "nproc",
+      "Hard": 4096,
+      "Soft": 4096
+    }
+  }
+}
