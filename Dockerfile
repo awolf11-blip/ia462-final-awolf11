@@ -1,6 +1,6 @@
 #IA 462 Final Aaron
 #builder iamge
-FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS builder
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 
 LABEL maintainer="awolf11@emich.edu"
 LABEL description="IA 462 Midterm - Supply-Chain-Hardened App"
@@ -20,7 +20,7 @@ RUN pip install  --no-cache-dir --upgrade --force-reinstall --require-hashes -r 
 
 
 #runtime image
-FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS runtime
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS runtime
 
 #update zlib for trivy scan
 RUN apt-get update \
